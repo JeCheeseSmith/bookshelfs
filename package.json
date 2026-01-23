@@ -39,7 +39,7 @@
     "@nextcloud/vite-config": "^2.5.2",
     "@vue/tsconfig": "^0.8.1",
     "eslint": "^9.39.2",
-    "sass": "^1.96.0",
+    "sass": "^1.97.3",
     "typescript": "^5.9.3",
     "vite": "^7.1.10",
     "vite-plugin-node-polyfills": "^0.24.0",
