@@ -40,10 +40,8 @@ endif
 composer:
 ifeq (, $(composer))
 	@echo "No composer command available, downloading a copy from the web"
-	mkdir -p $(build_tools_directory)
 	curl -sS https://getcomposer.org/installer | php
-	mv composer.phar $(build_tools_directory)
-	php $(build_tools_directory)/composer.phar install --prefer-dist
+	php composer.phar install --prefer-dist
 else
 	composer install --prefer-dist
 endif

@@ -22,21 +22,23 @@
 			"@composer bin all update --ansi"
 		],
 		"lint": "find . -name \\*.php -not -path './vendor/*' -not -path './vendor-bin/*' -not -path './build/*' -print0 | xargs -0 -n1 php -l",
-		"cs:check": "php-cs-fixer fix --dry-run --diff",
-		"cs:fix": "php-cs-fixer fix",
-		"psalm": "psalm --threads=1 --no-cache",
+		"cs:check": "@php php-cs-fixer fix --dry-run --diff",
+		"cs:fix": "@php php-cs-fixer fix",
+		"psalm": "@php vendor/bin/psalm --threads=1 --no-cache",
 		"test:unit": "phpunit tests -c tests/phpunit.xml --colors=always --fail-on-warning --fail-on-risky",
-		"openapi": "generate-spec"
+		"openapi": "@php generate-spec"
 	},
 	"require": {
 		"bamarni/composer-bin-plugin": "^1.8",
-		"php": "^8.2"
+		"php": "8.2.27"
 	},
 	"require-dev": {
-		"nextcloud/ocp": "dev-stable29",
+		"nextcloud/ocp": "dev-stable30",
 		"roave/security-advisories": "dev-latest",
-		"vimeo/psalm": "^5.23",
-        "phpunit/phpunit": "^10.5"
+		"vimeo/psalm": "6.14.3",
+        "phpunit/phpunit": "^10.5",
+        "nextcloud/openapi-extractor": "^v1.8.7",
+        "nextcloud/coding-standard": "^v1.4.0"
 	},
 	"config": {
 		"allow-plugins": {
@@ -45,7 +47,7 @@
 		"optimize-autoloader": true,
 		"sort-packages": true,
 		"platform": {
-			"php": "8.2"
+			"php": "8.2.27"
 		}
 	}
 }
