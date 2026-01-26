@@ -1,10 +1,9 @@
 <?xml version="1.0"?>
 <psalm
-        errorLevel="4"
+        errorLevel="1"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xmlns="https://getpsalm.org/schema/config"
         xsi:schemaLocation="https://getpsalm.org/schema/config vendor/vimeo/psalm/config.xsd"
-        findUnusedBaselineEntry="true"
         findUnusedCode="false"
         phpVersion="8.2"
 >
@@ -26,9 +25,21 @@
                 <referencedClass name="Doctrine\DBAL\Schema\Table" />
             </errorLevel>
         </UndefinedDocblockClass>
-        <LessSpecificReturnStatement errorLevel="error"/>
-        <LessSpecificReturnType errorLevel="error"/>
-        <LessSpecificImplementedReturnType errorLevel="error"/>
-        <MoreSpecificReturnType errorLevel="error"/>
+<!--        Ignoring return types for controllers because these types can't be properly set when using OpenAPI-->
+        <LessSpecificReturnStatement>
+            <errorLevel type="suppress">
+                <directory name="lib/Controller"/>
+            </errorLevel>
+        </LessSpecificReturnStatement>
+        <InvalidReturnType>
+            <errorLevel type="suppress">
+                <directory name="lib/Controller"/>
+            </errorLevel>
+        </InvalidReturnType>
+        <InvalidReturnStatement>
+            <errorLevel type="suppress">
+                <directory name="lib/Controller"/>
+            </errorLevel>
+        </InvalidReturnStatement>
     </issueHandlers>
 </psalm>

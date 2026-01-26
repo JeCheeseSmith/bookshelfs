@@ -23,7 +23,7 @@ use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IRequest;
 use Throwable;
 
-class PageController extends Controller {
+final class PageController extends Controller {
 
 	public function __construct(
 		string $appName,
@@ -31,7 +31,7 @@ class PageController extends Controller {
 		private readonly IEventDispatcher $eventDispatcher,
 		private readonly IInitialState $initialStateService,
 		private readonly BookMapper $bookMapper,
-		private readonly ?string $userId,
+		private readonly string $userId,
 	) {
 		parent::__construct($appName, $request);
 	}

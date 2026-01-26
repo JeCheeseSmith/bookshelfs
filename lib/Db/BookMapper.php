@@ -20,7 +20,7 @@ use OCP\IDBConnection;
 /**
  * @extends QBMapper<Book>
  */
-class BookMapper extends QBMapper {
+final class BookMapper extends QBMapper {
 	public function __construct(IDBConnection $db) {
 		parent::__construct($db, 'bookshelfs', Book::class);
 	}
@@ -157,6 +157,5 @@ class BookMapper extends QBMapper {
 				$qb->expr()->eq('userid', $qb->createNamedParameter($userid))
 			);
 		$qb->executeStatement();
-		$qb->resetQueryParts();
 	}
 }

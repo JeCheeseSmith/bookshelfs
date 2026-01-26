@@ -15,7 +15,7 @@ use OCP\DB\Types;
 use OCP\Migration\IOutput;
 use OCP\Migration\SimpleMigrationStep;
 
-class Version0000Date20260114110456 extends SimpleMigrationStep {
+final class Version0000Date20260114110456 extends SimpleMigrationStep {
 
 	/**
 	 * @param IOutput $output
@@ -23,7 +23,7 @@ class Version0000Date20260114110456 extends SimpleMigrationStep {
 	 * @param array $options
 	 */
 	#[\Override]
-	public function preSchemaChange(IOutput $output, Closure $schemaClosure, array $options) {
+	public function preSchemaChange(IOutput $output, Closure $schemaClosure, array $options): void {
 	}
 
 	/**
@@ -87,6 +87,6 @@ class Version0000Date20260114110456 extends SimpleMigrationStep {
 	 * @param array $options
 	 */
 	#[\Override]
-	public function postSchemaChange(IOutput $output, Closure $schemaClosure, array $options) {
+	public function postSchemaChange(IOutput $output, Closure $schemaClosure, array $options): void {
 	}
 }

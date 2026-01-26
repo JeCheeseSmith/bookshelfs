@@ -14,6 +14,7 @@ use OCP\AppFramework\Db\Entity;
 use ReturnTypeWillChange;
 
 /**
+ * @psalm-suppress PropertyNotSetInConstructor Psalm can't detect that the entity::id is set
  * @method string getUserid()
  * @method void setUserid(string $userid)
  * @method string getTitle()
@@ -33,7 +34,7 @@ use ReturnTypeWillChange;
  * @method int getHeight()
  * @method void setHeight(int $height)
  */
-class Book extends Entity implements JsonSerializable {
+final class Book extends Entity implements JsonSerializable {
 	protected ?string $userid = null;
 	protected ?string $title = null;
 	protected ?string $author = null;
