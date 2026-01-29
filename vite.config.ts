@@ -3,14 +3,42 @@
 //   - SPDX-License-Identifier: AGPL-3.0-or-later
 //
 import { createAppConfig } from '@nextcloud/vite-config'
-import { defineConfig } from 'vite'
+import { defineConfig, type ViteDevServer, type Connect } from 'vite'
 import stylelint from "vite-plugin-stylelint";
 
-export default defineConfig(
+
+const rewriteMiddlewarePlugin = {
+    name: 'rewriteAssetsUrl',
+    configureServer(server: ViteDevServer) {
+        server.middlewares.use((req: any, res, next: Connect.NextFunction): void => {
+            const m = req.url?.match(/\/js\/bookshelfs-(.*)\.mjs$/)
+            if (m) {
+                if (m[1] === 'bookshelfs') {
+                    req.url = req.url?.replace(/\/js\/bookshelfs-.*.mjs/, '/src/main.ts')
+                } else {
+                    req.url = req.url?.replace(
+                        /\/js\/bookshelfs-.*.mjs/,
+                        `/src/${m[1]}.js`,
+                    )
+                }
+            }
+            next()
+        })
+    },
+}
+
+const config =
     createAppConfig({
       main: 'src/main.ts',
     }, {
         config: {
+            server: {
+                allowedHosts: [
+                    'host.docker.internal',
+                    'localhost',
+                    'nextcloud.local',
+                ],
+            },
             build: {
                 sourcemap: false,
                 cssCodeSplit: true,
@@ -32,8 +60,9 @@ export default defineConfig(
                     localsConvention: "camelCase",
                 },
             },
-            plugins: [stylelint()],
+            plugins: [stylelint(), rewriteMiddlewarePlugin],
         },
         inlineCSS: {relativeCSSInjection: true},
     })
-)
+
+export default config

@@ -1,0 +1,15 @@
+location ~* ^/apps.*/bookshelfs/ {
+    rewrite ^/apps.*/bookshelfs/(.*) /$1 break;
+    proxy_pass http://host.docker.internal:5173;
+    # fallback to nextcloud server if vite serve doesn't answer
+    error_page 502 = @fallback;
+}
+location ~* ^/(@id/|@vite/|node_modules/|js/|src/) {
+    # rewrite ^/apps.*/bookshelfs/(.*) /$1 break;
+    proxy_pass http://host.docker.internal:5173;
+    # fallback to nextcloud server if vite serve doesn't answer
+    error_page 502 = @fallback;
+}
+location @fallback {
+    proxy_pass http://nextcloud.local;
+}

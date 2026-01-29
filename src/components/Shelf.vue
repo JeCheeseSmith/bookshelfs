@@ -8,7 +8,7 @@
 
 <template>
 	<div class="bookshelf">
-		<Draggable :list="books" class="bookshelf-inner" item-key="id" @start="drag=true" @end="onDragEnd">
+    <Draggable :list="books" class="bookshelf-inner" item-key="id" @start="drag=true" @end="onDragEnd">
       <template #item="{ element : book }">
       <div class="book" @click="select(book)" @dblclick="openInNewTab(book)">
 				<div class="side spine" :style="{height: `${book.height}px`, top: `${280 - book.height}px`, backgroundImage: 'var(--spine-'+`${getPattern(book)}`+')', backgroundColor: `${book.colour}` }">
