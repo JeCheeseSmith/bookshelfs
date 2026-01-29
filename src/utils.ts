@@ -6,7 +6,7 @@
 import type {Book} from "./models/Book.ts";
 
 export function getPath(book: Book) {
-    return `/index.php/core/preview?fileId=${book.url}&x=190&y=280`
+    return `/index.php/core/preview?fileId=${book.cover}&x=190&y=280`
 }
 export function getRandomHeight(min = 220, max = 290) {
     return Math.floor(Math.random() * (max - min + 1)) + min;

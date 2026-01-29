@@ -20,6 +20,54 @@
             }
         },
         "schemas": {
+            "Book": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "title",
+                    "author",
+                    "position",
+                    "url",
+                    "file",
+                    "colour",
+                    "pattern",
+                    "height"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "author": {
+                        "type": "string"
+                    },
+                    "position": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "url": {
+                        "type": "string"
+                    },
+                    "file": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "colour": {
+                        "type": "string"
+                    },
+                    "pattern": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "height": {
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                }
+            },
             "OCSMeta": {
                 "type": "object",
                 "required": [
@@ -98,52 +146,7 @@
                                                 "data": {
                                                     "type": "array",
                                                     "items": {
-                                                        "type": "object",
-                                                        "required": [
-                                                            "id",
-                                                            "title",
-                                                            "author",
-                                                            "position",
-                                                            "url",
-                                                            "file",
-                                                            "colour",
-                                                            "pattern",
-                                                            "height"
-                                                        ],
-                                                        "properties": {
-                                                            "id": {
-                                                                "type": "integer",
-                                                                "format": "int64"
-                                                            },
-                                                            "title": {
-                                                                "type": "string"
-                                                            },
-                                                            "author": {
-                                                                "type": "string"
-                                                            },
-                                                            "position": {
-                                                                "type": "integer",
-                                                                "format": "int64"
-                                                            },
-                                                            "url": {
-                                                                "type": "string"
-                                                            },
-                                                            "file": {
-                                                                "type": "integer",
-                                                                "format": "int64"
-                                                            },
-                                                            "colour": {
-                                                                "type": "string"
-                                                            },
-                                                            "pattern": {
-                                                                "type": "integer",
-                                                                "format": "int64"
-                                                            },
-                                                            "height": {
-                                                                "type": "integer",
-                                                                "format": "int64"
-                                                            }
-                                                        }
+                                                        "$ref": "#/components/schemas/Book"
                                                     }
                                                 }
                                             }
@@ -322,52 +325,7 @@
                                                     "$ref": "#/components/schemas/OCSMeta"
                                                 },
                                                 "data": {
-                                                    "type": "object",
-                                                    "required": [
-                                                        "id",
-                                                        "title",
-                                                        "author",
-                                                        "position",
-                                                        "url",
-                                                        "file",
-                                                        "colour",
-                                                        "pattern",
-                                                        "height"
-                                                    ],
-                                                    "properties": {
-                                                        "id": {
-                                                            "type": "integer",
-                                                            "format": "int64"
-                                                        },
-                                                        "title": {
-                                                            "type": "string"
-                                                        },
-                                                        "author": {
-                                                            "type": "string"
-                                                        },
-                                                        "position": {
-                                                            "type": "integer",
-                                                            "format": "int64"
-                                                        },
-                                                        "url": {
-                                                            "type": "string"
-                                                        },
-                                                        "file": {
-                                                            "type": "integer",
-                                                            "format": "int64"
-                                                        },
-                                                        "colour": {
-                                                            "type": "string"
-                                                        },
-                                                        "pattern": {
-                                                            "type": "integer",
-                                                            "format": "int64"
-                                                        },
-                                                        "height": {
-                                                            "type": "integer",
-                                                            "format": "int64"
-                                                        }
-                                                    }
+                                                    "$ref": "#/components/schemas/Book"
                                                 }
                                             }
                                         }
@@ -563,52 +521,7 @@
                                                     "$ref": "#/components/schemas/OCSMeta"
                                                 },
                                                 "data": {
-                                                    "type": "object",
-                                                    "required": [
-                                                        "id",
-                                                        "title",
-                                                        "author",
-                                                        "position",
-                                                        "url",
-                                                        "file",
-                                                        "colour",
-                                                        "pattern",
-                                                        "height"
-                                                    ],
-                                                    "properties": {
-                                                        "id": {
-                                                            "type": "integer",
-                                                            "format": "int64"
-                                                        },
-                                                        "title": {
-                                                            "type": "string"
-                                                        },
-                                                        "author": {
-                                                            "type": "string"
-                                                        },
-                                                        "position": {
-                                                            "type": "integer",
-                                                            "format": "int64"
-                                                        },
-                                                        "url": {
-                                                            "type": "string"
-                                                        },
-                                                        "file": {
-                                                            "type": "integer",
-                                                            "format": "int64"
-                                                        },
-                                                        "colour": {
-                                                            "type": "string"
-                                                        },
-                                                        "pattern": {
-                                                            "type": "integer",
-                                                            "format": "int64"
-                                                        },
-                                                        "height": {
-                                                            "type": "integer",
-                                                            "format": "int64"
-                                                        }
-                                                    }
+                                                    "$ref": "#/components/schemas/Book"
                                                 }
                                             }
                                         }
@@ -738,52 +651,7 @@
                                                     "$ref": "#/components/schemas/OCSMeta"
                                                 },
                                                 "data": {
-                                                    "type": "object",
-                                                    "required": [
-                                                        "id",
-                                                        "title",
-                                                        "author",
-                                                        "position",
-                                                        "url",
-                                                        "file",
-                                                        "colour",
-                                                        "pattern",
-                                                        "height"
-                                                    ],
-                                                    "properties": {
-                                                        "id": {
-                                                            "type": "integer",
-                                                            "format": "int64"
-                                                        },
-                                                        "title": {
-                                                            "type": "string"
-                                                        },
-                                                        "author": {
-                                                            "type": "string"
-                                                        },
-                                                        "position": {
-                                                            "type": "integer",
-                                                            "format": "int64"
-                                                        },
-                                                        "url": {
-                                                            "type": "string"
-                                                        },
-                                                        "file": {
-                                                            "type": "integer",
-                                                            "format": "int64"
-                                                        },
-                                                        "colour": {
-                                                            "type": "string"
-                                                        },
-                                                        "pattern": {
-                                                            "type": "integer",
-                                                            "format": "int64"
-                                                        },
-                                                        "height": {
-                                                            "type": "integer",
-                                                            "format": "int64"
-                                                        }
-                                                    }
+                                                    "$ref": "#/components/schemas/Book"
                                                 }
                                             }
                                         }

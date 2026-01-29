@@ -5,6 +5,7 @@
 //  - SPDX-FileCopyrightText: 2025 Nextcloud GmbH and Nextcloud contributors
 //  - SPDX-License-Identifier: AGPL-3.0-or-later
 //
+
 declare(strict_types=1);
 
 namespace OCA\Bookshelfs\Db;
@@ -23,8 +24,8 @@ use ReturnTypeWillChange;
  * @method void setAuthor(string $author)
  * @method int getPosition()
  * @method void setPosition(int $position)
- * @method string getUrl()
- * @method void setUrl(string $url)
+ * @method string getCover()
+ * @method void setCover(string $cover)
  * @method int getFile()
  * @method void setFile(int $file)
  * @method string getColour()
@@ -35,22 +36,22 @@ use ReturnTypeWillChange;
  * @method void setHeight(int $height)
  */
 final class Book extends Entity implements JsonSerializable {
-	protected ?string $userid = null;
-	protected ?string $title = null;
-	protected ?string $author = null;
-	protected ?int $position = null;
-	protected ?string $url = null;
+	protected string $userid = '';
+	protected string $title = '';
+	protected string $author = '';
+	protected int $position = 0;
+	protected ?string $cover = null;
 	protected ?int $file = null;
-	protected ?string $colour = null;
-	protected ?int $pattern = null;
-	protected ?int $height = null;
+	protected string $colour = 'green';
+	protected int $pattern = 0;
+	protected int $height = 260;
 
 	public function __construct() {
 		$this->addType('userid', 'string');
 		$this->addType('title', 'string');
 		$this->addType('author', 'string');
 		$this->addType('position', 'int');
-		$this->addType('url', 'string');
+		$this->addType('cover', 'string');
 		$this->addType('file', 'int');
 		$this->addType('colour', 'string');
 		$this->addType('pattern', 'int');
@@ -66,7 +67,7 @@ final class Book extends Entity implements JsonSerializable {
 			'title' => $this->title,
 			'author' => $this->author,
 			'position' => $this->position,
-			'url' => $this->url,
+			'cover' => $this->cover,
 			'file' => $this->file,
 			'colour' => $this->colour,
 			'pattern' => $this->pattern,

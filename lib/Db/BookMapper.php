@@ -64,13 +64,13 @@ final class BookMapper extends QBMapper {
 	/**
 	 * @throws Exception
 	 */
-	public function createBook(string $userid, string $title, string $author, int $position, string $url, int $file, string $colour, int $pattern, int $height): Book {
+	public function createBook(string $userid, string $title, string $author, int $position, string $cover, int $file, string $colour, int $pattern, int $height): Book {
 		$book = new Book();
 		$book->setUserid($userid);
 		$book->setTitle($title);
 		$book->setAuthor($author);
 		$book->setPosition($position);
-		$book->setUrl($url);
+		$book->setCover($cover);
 		$book->setFile($file);
 		$book->setColour($colour);
 		$book->setPattern($pattern);
@@ -84,7 +84,7 @@ final class BookMapper extends QBMapper {
 	 * @param string|null $title
 	 * @param string|null $author
 	 * @param int|null $position
-	 * @param string|null $url
+	 * @param string|null $cover
 	 * @param int|null $file
 	 * @param string|null $colour
 	 * @param int|null $pattern
@@ -94,7 +94,7 @@ final class BookMapper extends QBMapper {
 	 * @throws Exception
 	 * @throws MultipleObjectsReturnedException
 	 */
-	public function updateBook(int $id, string $userid, ?string $title = null, ?string $author = null, ?int $position = null, ?string $url = null, ?int $file = null, ?string $colour = null, ?int $pattern = null, ?int $height = null): Book {
+	public function updateBook(int $id, string $userid, ?string $title = null, ?string $author = null, ?int $position = null, ?string $cover = null, ?int $file = null, ?string $colour = null, ?int $pattern = null, ?int $height = null): Book {
 		$book = $this->getBookOfUser($id, $userid); // Will throw DoesNotExistException if not found
 
 		if ($title !== null) {
@@ -109,8 +109,8 @@ final class BookMapper extends QBMapper {
 			$book->setPosition($position);
 		}
 
-		if ($url !== null) {
-			$book->setUrl($url);
+		if ($cover !== null) {
+			$book->setCover($cover);
 		}
 
 		if ($file !== null) {

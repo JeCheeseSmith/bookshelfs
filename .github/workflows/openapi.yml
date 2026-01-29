@@ -7,6 +7,8 @@
 # SPDX-FileCopyrightText: 2024 Arthur Schiwon <blizzz@arthur-schiwon.de>
 # SPDX-License-Identifier: MIT
 
+# TODO integrate into tests.yml
+
 name: OpenAPI
 
 on: pull_request

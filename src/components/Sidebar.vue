@@ -55,7 +55,7 @@ export default {
         if (update) {
           update.title = book.title;
           update.author = book.author;
-          update.url = book.url;
+          update.url = book.cover;
           update.file = book.file;
           update.colour = book.colour;
           update.pattern = book.pattern;
@@ -67,7 +67,7 @@ export default {
       const update = this.$refs.updateBook as InstanceType<typeof Form>;
       this.selected.title = update.title;
       this.selected.author = update.author;
-      this.selected.url = update.url;
+      this.selected.cover = update.url;
       if (update.file !== null) {
         this.selected.file = update.file;
       }

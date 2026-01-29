@@ -55,7 +55,7 @@ class BooksMapperTest extends TestCase {
 			self::assertEquals($book['title'], $addedBook->getTitle());
 			self::assertEquals($book['author'], $addedBook->getAuthor());
 			self::assertEquals($book['position'], $addedBook->getPosition());
-			self::assertEquals($book['url'], $addedBook->getUrl());
+			self::assertEquals($book['url'], $addedBook->getCover());
 			self::assertEquals($book['file'], $addedBook->getFile());
 			self::assertEquals($book['colour'], $addedBook->getColour());
 			self::assertEquals($book['pattern'], $addedBook->getPattern());

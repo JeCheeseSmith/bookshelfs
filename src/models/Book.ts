@@ -8,8 +8,8 @@ export interface Book {
     title: string
     author: string
     position: number
-    url: string
-    file: number
+    cover: string | null // FIXME
+    file: number | null //FIXME
     colour: string
     pattern: number
     height: number
@@ -21,7 +21,7 @@ export function constructBook(data: any): Book {
         title: data.title,
         author: data.author,
         position: data.position,
-        url: data.url,
+        cover: data.cover,
         file: data.file,
         colour: data.colour,
         pattern: data.pattern,
