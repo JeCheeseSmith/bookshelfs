@@ -12,6 +12,10 @@ on:
 env:
   APP_NAME: bookshelfs
 
+permissions:
+  contents: read
+
+
 jobs:
   code-lint:
     name: Run PHP Linter and Code Style checker
