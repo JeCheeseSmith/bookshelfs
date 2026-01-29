@@ -67,6 +67,7 @@ final class BooksController extends OCSController {
 	 * @param int $height Height of the book
 	 * @param int $width Width of the book
 	 * @param int $orientation Orientation of the book (e.g. Showing front or spine)
+	 *
 	 * @return DataResponse<Http::STATUS_OK, BookshelfsBook , array{}> | DataResponse<Http::STATUS_BAD_REQUEST, list<string>, array{}>
 	 *
 	 * @response 200: Created and returned the book successfully
@@ -76,10 +77,13 @@ final class BooksController extends OCSController {
 	#[ApiRoute(verb: 'POST', url: '/api/v1/books')]
 	public function addUserBook(string $title, string $author, int $position, int $cover, int $file, string $colour, int $pattern, int $height, int $width, int $orientation): DataResponse {
 		try {
-			$book = $this->bookMapper->createBook($this->userId, $title, $author, $position, $cover, $file, $colour, $pattern, $height, $width, $orientation);
+			/** @var BookshelfsBook $book */
+			$book = $this->bookMapper->createBook($this->userId, $title, $author, $position, $colour, $pattern, $height, $width, $orientation, $cover, $file);
 			return new DataResponse($book);
 		} catch (Throwable $e) {
-			return new DataResponse(['error' => $e->getMessage()], Http::STATUS_BAD_REQUEST);
+			/** @var list<string> $error */
+			$error = ['error' => $e->getMessage()];
+			return new DataResponse($error, Http::STATUS_BAD_REQUEST);
 		}
 	}
 
@@ -97,6 +101,7 @@ final class BooksController extends OCSController {
 	 * @param int|null $height New height of the book
 	 * @param int|null $width New width of the book
 	 * @param int|null $orientation New orientation of the book (e.g. Showing front or spine)
+	 *
 	 * @return DataResponse<Http::STATUS_OK, BookshelfsBook, array{}> | DataResponse<Http::STATUS_BAD_REQUEST, list<string>, array{}>
 	 *
 	 * @response 200: Updated and returned the updated book successfully
@@ -106,10 +111,13 @@ final class BooksController extends OCSController {
 	#[ApiRoute(verb: 'PUT', url: '/api/v1/books/{id}')]
 	public function editUserBook(int $id, ?string $title = null, ?string $author = null, ?int $position = null, ?int $cover = null, ?int $file = null, ?string $colour = null, ?int $pattern = null, ?int $height = null, ?int $width = null, ?int $orientation = null): DataResponse {
 		try {
+			/** @var BookshelfsBook $book */
 			$book = $this->bookMapper->updateBook($id, $this->userId, $title, $author, $position, $cover, $file, $colour, $pattern, $height, $width, $orientation);
 			return new DataResponse($book);
 		} catch (Throwable $e) {
-			return new DataResponse(['error' => $e->getMessage()], Http::STATUS_BAD_REQUEST);
+			/** @var list<string> $error */
+			$error = ['error' => $e->getMessage()];
+			return new DataResponse($error, Http::STATUS_BAD_REQUEST);
 		}
 	}
 
@@ -127,9 +135,13 @@ final class BooksController extends OCSController {
 	#[ApiRoute(verb: 'DELETE', url: '/api/v1/books/{id}')]
 	public function deleteUserBook(int $id): DataResponse {
 		try {
-			return new DataResponse($this->bookMapper->deleteBook($id, $this->userId));
+			/** @var BookshelfsBook $book */
+			$book = $this->bookMapper->deleteBook($id, $this->userId);
+			return new DataResponse($book);
 		} catch (Throwable $e) {
-			return new DataResponse(['error' => $e->getMessage()], Http::STATUS_BAD_REQUEST);
+			/** @var list<string> $error */
+			$error = ['error' => $e->getMessage()];
+			return new DataResponse($error, Http::STATUS_BAD_REQUEST);
 		}
 	}
 }

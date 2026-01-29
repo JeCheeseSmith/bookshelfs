@@ -25,21 +25,5 @@
                 <referencedClass name="Doctrine\DBAL\Schema\Table" />
             </errorLevel>
         </UndefinedDocblockClass>
-<!--        Ignoring return types for controllers because these types can't be properly set when using OpenAPI-->
-<!--        <LessSpecificReturnStatement>-->
-<!--            <errorLevel type="suppress">-->
-<!--                <directory name="lib/Controller"/>-->
-<!--            </errorLevel>-->
-<!--        </LessSpecificReturnStatement>-->
-<!--        <InvalidReturnType>-->
-<!--            <errorLevel type="suppress">-->
-<!--                <directory name="lib/Controller"/>-->
-<!--            </errorLevel>-->
-<!--        </InvalidReturnType>-->
-<!--        <InvalidReturnStatement>-->
-<!--            <errorLevel type="suppress">-->
-<!--                <directory name="lib/Controller"/>-->
-<!--            </errorLevel>-->
-<!--        </InvalidReturnStatement>-->
     </issueHandlers>
 </psalm>

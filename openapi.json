@@ -27,11 +27,13 @@
                     "title",
                     "author",
                     "position",
-                    "url",
+                    "cover",
                     "file",
                     "colour",
                     "pattern",
-                    "height"
+                    "height",
+                    "width",
+                    "orientation"
                 ],
                 "properties": {
                     "id": {
@@ -48,12 +50,14 @@
                         "type": "integer",
                         "format": "int64"
                     },
-                    "url": {
-                        "type": "string"
+                    "cover": {
+                        "type": "string",
+                        "nullable": true
                     },
                     "file": {
                         "type": "integer",
-                        "format": "int64"
+                        "format": "int64",
+                        "nullable": true
                     },
                     "colour": {
                         "type": "string"
@@ -63,6 +67,14 @@
                         "format": "int64"
                     },
                     "height": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "width": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "orientation": {
                         "type": "integer",
                         "format": "int64"
                     }
@@ -243,11 +255,13 @@
                                     "title",
                                     "author",
                                     "position",
-                                    "url",
+                                    "cover",
                                     "file",
                                     "colour",
                                     "pattern",
-                                    "height"
+                                    "height",
+                                    "width",
+                                    "orientation"
                                 ],
                                 "properties": {
                                     "title": {
@@ -263,8 +277,9 @@
                                         "format": "int64",
                                         "description": "Position of the book in the shelf (array index)"
                                     },
-                                    "url": {
-                                        "type": "string",
+                                    "cover": {
+                                        "type": "integer",
+                                        "format": "int64",
                                         "description": "File ID of the book cover image"
                                     },
                                     "file": {
@@ -285,6 +300,16 @@
                                         "type": "integer",
                                         "format": "int64",
                                         "description": "Height of the book"
+                                    },
+                                    "width": {
+                                        "type": "integer",
+                                        "format": "int64",
+                                        "description": "Width of the book"
+                                    },
+                                    "orientation": {
+                                        "type": "integer",
+                                        "format": "int64",
+                                        "description": "Orientation of the book (e.g. Showing front or spine)"
                                     }
                                 }
                             }
@@ -439,8 +464,9 @@
                                         "default": null,
                                         "description": "New position of the book in the shelf (array index)"
                                     },
-                                    "url": {
-                                        "type": "string",
+                                    "cover": {
+                                        "type": "integer",
+                                        "format": "int64",
                                         "nullable": true,
                                         "default": null,
                                         "description": "New image (file ID) for the book cover image"
@@ -471,6 +497,20 @@
                                         "nullable": true,
                                         "default": null,
                                         "description": "New height of the book"
+                                    },
+                                    "width": {
+                                        "type": "integer",
+                                        "format": "int64",
+                                        "nullable": true,
+                                        "default": null,
+                                        "description": "New width of the book"
+                                    },
+                                    "orientation": {
+                                        "type": "integer",
+                                        "format": "int64",
+                                        "nullable": true,
+                                        "default": null,
+                                        "description": "New orientation of the book (e.g. Showing front or spine)"
                                     }
                                 }
                             }
