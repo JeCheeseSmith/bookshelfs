@@ -9,7 +9,7 @@
 namespace OCA\Bookshelfs;
 
 /**
- * @psalm-type BookshelfsBook = array{id: int, title: string , author: string, position: int , cover: string, file: int, colour: string , pattern: int, height: int}
+ * @psalm-type BookshelfsBook = array{id: int, title: string , author: string, position: int , cover: string | null, file: int | null, colour: string , pattern: int, height: int, width: int, orientation: int}
  */
 final class ResponseDefinitions {
 }

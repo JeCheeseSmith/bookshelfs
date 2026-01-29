@@ -44,12 +44,6 @@ export default {
       if (!create.author) {
         create.author = 'a';
       }
-      if (!create.url) {
-        create.url = '-1';
-      }
-      if (!create.file) {
-        create.file = -1;
-      }
       if (!create.colour) {
         create.colour = randomColor();
       }
@@ -61,7 +55,7 @@ export default {
       }
       this.$emit('createBook', constructBook({ title: create.title,
         author: create.author,
-        url: create.url,
+        cover: create.cover,
         file: create.file,
         colour: create.colour,
         pattern: create.pattern,
@@ -70,7 +64,7 @@ export default {
       )
       create.title = ''
       create.author = ''
-      create.url = ''
+      create.cover = null
       create.file = null
       create.colour = ''
       create.pattern = null

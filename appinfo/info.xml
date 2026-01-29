@@ -5,7 +5,7 @@
 	<name>Bookshelfs</name>
 	<summary>Your virtual bookshelf</summary>
 	<description><![CDATA[Your virtual bookshelf. Arrange e-books in a virtual shelf to keep track of what you've been reading. Order books dynamically, assign them a style and link to your files.]]></description>
-	<version>0.1.1</version>
+	<version>0.2.0</version>
 	<licence>AGPL-3.0-or-later</licence>
 	<author mail="kars@octubre.be" homepage="https://me.octubre.be">Kars van Velzen</author>
     <documentation>

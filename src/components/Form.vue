@@ -32,7 +32,7 @@
           :placeholder="translate('bookshelfs', 'Height')"
       />
       <input
-          v-model="url"
+          v-model="cover"
           type="text"
           :placeholder="translate('bookshelfs', 'Picture ID')"
       />
@@ -68,7 +68,7 @@ export default {
     return {
       title: '',
       author: '',
-      url: '',
+      cover: null as number | null,
       file: null as number | null,
       colour: '',
       pattern: null as number | null,
@@ -86,7 +86,7 @@ export default {
             label: 'Choose',
             variant: 'primary',
             callback: (selectedPaths) => {
-              this.url = (selectedPaths?.[0] as any)?._data?.id.toString() || '';
+              this.cover = (selectedPaths?.[0] as any)?._data?.id.toString() || '';
             }
           })
           .build().pick();

@@ -22,9 +22,10 @@ use PHPUnit\Framework\TestCase;
 class BooksMapperTest extends TestCase {
 	private BookMapper $bookMapper;
 	private array $testBookValues = [
-		['userid' => 'user1', 'id' => 0, 'title' => 'Batman Philosophy' , 'author' => 'B', 'position' => 50 , 'url' => 'https://nextcloud.local', 'file' => 9, 'colour' => 'green' , 'pattern' => 1, 'height' => 250],
+		['userid' => 'user1', 'id' => 0, 'title' => 'Batman Philosophy' , 'author' => 'B', 'position' => 50 , 'cover' => null, 'file' => 9, 'colour' => 'green' , 'pattern' => 1, 'height' => 250, 'width' => 50, 'orientation' => 0],
 	];
 
+	#[\Override]
 	public function setUp(): void {
 		parent::setUp();
 		OC::$server->getAppManager()->enableApp('bookshelfs');
@@ -50,7 +51,7 @@ class BooksMapperTest extends TestCase {
 	 */
 	public function testCreateBook() {
 		foreach ($this->testBookValues as $book) {
-			$addedBook = $this->bookMapper->createBook(userid: $book['userid'], title: $book['title'], author: $book['author'], position: $book['position'], url: $book['url'], file: $book['file'], colour: $book['colour'], pattern: $book['pattern'], height: $book['height']);
+			$addedBook = $this->bookMapper->createBook(userid: $book['userid'], title: $book['title'], author: $book['author'], position: $book['position'], colour: $book['colour'], pattern: $book['pattern'], height: $book['height'], width: $book['width'], orientation: $book['orientation'], cover: $book['cover'], file: $book['file']);
 			self::assertEquals($book['userid'], $addedBook->getUserid());
 			self::assertEquals($book['title'], $addedBook->getTitle());
 			self::assertEquals($book['author'], $addedBook->getAuthor());
@@ -60,6 +61,8 @@ class BooksMapperTest extends TestCase {
 			self::assertEquals($book['colour'], $addedBook->getColour());
 			self::assertEquals($book['pattern'], $addedBook->getPattern());
 			self::assertEquals($book['height'], $addedBook->getHeight());
+			self::assertEquals($book['width'], $addedBook->getWidth());
+			self::assertEquals($book['orientation'], $addedBook->getOrientation());
 		}
 	}
 
@@ -70,7 +73,7 @@ class BooksMapperTest extends TestCase {
 	 */
 	public function testDeleteBook() {
 		foreach ($this->testBookValues as $book) {
-			$addedBook = $this->bookMapper->createBook(userid: 'user1', title: $book['title'], author: $book['author'], position: $book['position'], url: $book['url'], file: $book['file'], colour: $book['colour'], pattern: $book['pattern'], height: $book['height']);
+			$addedBook = $this->bookMapper->createBook(userid: $book['userid'], title: $book['title'], author: $book['author'], position: $book['position'], colour: $book['colour'], pattern: $book['pattern'], height: $book['height'], width: $book['width'], orientation: $book['orientation'], cover: $book['cover'], file: $book['file']);
 			$addedBookId = $addedBook->getId();
 			$this->bookMapper->deleteBook($addedBookId, $book['userid']);
 			$exceptionThrown = false;
@@ -90,7 +93,7 @@ class BooksMapperTest extends TestCase {
 	 */
 	public function testUpdateBook() {
 		foreach ($this->testBookValues as $book) {
-			$addedBook = $this->bookMapper->createBook(userid: 'user1', title: $book['title'], author: $book['author'], position: $book['position'], url: $book['url'], file: $book['file'], colour: $book['colour'], pattern: $book['pattern'], height: $book['height']);
+			$addedBook = $this->bookMapper->createBook(userid: $book['userid'], title: $book['title'], author: $book['author'], position: $book['position'], colour: $book['colour'], pattern: $book['pattern'], height: $book['height'], width: $book['width'], orientation: $book['orientation'], cover: $book['cover'], file: $book['file']);
 			$addedBookId = $addedBook->getId();
 
 			$editedBook = $this->bookMapper->updateBook($addedBookId, $book['userid'], $book['title'] . 'AAA', $book['author'] . 'BBB');

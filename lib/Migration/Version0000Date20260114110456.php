@@ -77,7 +77,6 @@ final class Version0000Date20260114110456 extends SimpleMigrationStep {
 			$table->setPrimaryKey(['id']);
 			$table->addIndex(['userid'], 'bookshelfs');
 		}
-
 		return $schema;
 	}
 

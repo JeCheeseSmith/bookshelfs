@@ -16,7 +16,7 @@
 					<span class="spine-author">{{ book.author }}</span>
 				</div>
 				<div class="side top" :style="{top: `${280 - book.height}px`}"></div>
-        <div class="side cover" :style="{backgroundColor: `${book.colour}`, backgroundImage: `url(${getPath(book)})`, height: `${book.height}px`, top: `${280 - book.height}px`}"></div>
+        <div class="side cover" :style="getCoverStyle(book)"></div>
       </div>
       </template>
 		</Draggable>
@@ -28,7 +28,7 @@ import Draggable from 'vuedraggable'
 import {type Book} from "../models/Book.ts";
 import { generateUrl } from '@nextcloud/router'
 import type {PropType} from "vue";
-import {getPath} from "../utils.ts";
+import {getCoverStyle} from "../utils.ts";
 
 export default {
   components: {
@@ -46,7 +46,7 @@ export default {
     }
   },
   methods: {
-    getPath,
+    getCoverStyle,
     getPattern(book: Book) {
       const availablePatterns = [
         "pyramid",
@@ -77,8 +77,10 @@ export default {
       this.$emit('deleteBook', book)
     },
     openInNewTab(book: Book) {
-      const url = generateUrl(`/f/${book.file}`)
-      window.open(url, '_blank')?.focus();
+      if (book.file){
+        const url = generateUrl(`/f/${book.file}`)
+        window.open(url, '_blank')?.focus();
+      }
     }
   }
 }

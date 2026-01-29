@@ -15,7 +15,7 @@
             :text="translate('bookshelfs', 'Delete book')" @click="deleteBook"
             variant="error"
         />
-        <div class="side cover" :style="{ backgroundImage: `url(${getPath(selected)})` }"/>
+        <div class="side cover" :style="getCoverStyle(selected)"/>
       </div>
     </NcAppSidebar>
 </template>
@@ -23,7 +23,7 @@
 <script lang="ts">
 import NcAppSidebar from  '@nextcloud/vue/components/NcAppSidebar'
 import Form from "./Form.vue";
-import {getPath} from '../utils.ts';
+import {getCoverStyle} from '../utils.ts';
 import NcButton from "@nextcloud/vue/components/NcButton";
 import {translate} from "@nextcloud/l10n";
 import {type Book} from "../models/Book.ts";
@@ -42,8 +42,8 @@ export default {
   },
 
   methods: {
+    getCoverStyle,
     translate,
-    getPath,
     onClose() {
       this.open = false;
     },
@@ -55,7 +55,7 @@ export default {
         if (update) {
           update.title = book.title;
           update.author = book.author;
-          update.url = book.cover;
+          update.cover = book.cover;
           update.file = book.file;
           update.colour = book.colour;
           update.pattern = book.pattern;
@@ -67,7 +67,7 @@ export default {
       const update = this.$refs.updateBook as InstanceType<typeof Form>;
       this.selected.title = update.title;
       this.selected.author = update.author;
-      this.selected.cover = update.url;
+      this.selected.cover = update.cover;
       if (update.file !== null) {
         this.selected.file = update.file;
       }

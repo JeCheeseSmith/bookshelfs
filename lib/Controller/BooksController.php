@@ -60,12 +60,13 @@ final class BooksController extends OCSController {
 	 * @param string $title Title of the book
 	 * @param string $author Author of the book
 	 * @param int $position Position of the book in the shelf (array index)
-	 * @param string $cover File ID of the book cover image
+	 * @param int $cover File ID of the book cover image
 	 * @param int $file File ID of the (e-)book file
 	 * @param string $colour Color of the book
 	 * @param int $pattern Pattern of the book
 	 * @param int $height Height of the book
-	 *
+	 * @param int $width Width of the book
+	 * @param int $orientation Orientation of the book (e.g. Showing front or spine)
 	 * @return DataResponse<Http::STATUS_OK, BookshelfsBook , array{}> | DataResponse<Http::STATUS_BAD_REQUEST, list<string>, array{}>
 	 *
 	 * @response 200: Created and returned the book successfully
@@ -73,9 +74,9 @@ final class BooksController extends OCSController {
 	 */
 	#[NoAdminRequired]
 	#[ApiRoute(verb: 'POST', url: '/api/v1/books')]
-	public function addUserBook(string $title, string $author, int $position, string $cover, int $file, string $colour, int $pattern, int $height): DataResponse {
+	public function addUserBook(string $title, string $author, int $position, int $cover, int $file, string $colour, int $pattern, int $height, int $width, int $orientation): DataResponse {
 		try {
-			$book = $this->bookMapper->createBook($this->userId, $title, $author, $position, $cover, $file, $colour, $pattern, $height);
+			$book = $this->bookMapper->createBook($this->userId, $title, $author, $position, $cover, $file, $colour, $pattern, $height, $width, $orientation);
 			return new DataResponse($book);
 		} catch (Throwable $e) {
 			return new DataResponse(['error' => $e->getMessage()], Http::STATUS_BAD_REQUEST);
@@ -89,12 +90,13 @@ final class BooksController extends OCSController {
 	 * @param string|null $title New title of the book
 	 * @param string|null $author New author of the book
 	 * @param int|null $position New position of the book in the shelf (array index)
-	 * @param string|null $cover New image (file ID) for the book cover image
+	 * @param int|null $cover New image (file ID) for the book cover image
 	 * @param int|null $file New e-book (file ID) for the book
 	 * @param string|null $colour New color of the book
 	 * @param int|null $pattern New pattern of the book
 	 * @param int|null $height New height of the book
-	 *
+	 * @param int|null $width New width of the book
+	 * @param int|null $orientation New orientation of the book (e.g. Showing front or spine)
 	 * @return DataResponse<Http::STATUS_OK, BookshelfsBook, array{}> | DataResponse<Http::STATUS_BAD_REQUEST, list<string>, array{}>
 	 *
 	 * @response 200: Updated and returned the updated book successfully
@@ -102,9 +104,9 @@ final class BooksController extends OCSController {
 	 */
 	#[NoAdminRequired]
 	#[ApiRoute(verb: 'PUT', url: '/api/v1/books/{id}')]
-	public function editUserBook(int $id, ?string $title = null, ?string $author = null, ?int $position = null, ?string $cover = null, ?int $file = null, ?string $colour = null, ?int $pattern = null, ?int $height = null): DataResponse {
+	public function editUserBook(int $id, ?string $title = null, ?string $author = null, ?int $position = null, ?int $cover = null, ?int $file = null, ?string $colour = null, ?int $pattern = null, ?int $height = null, ?int $width = null, ?int $orientation = null): DataResponse {
 		try {
-			$book = $this->bookMapper->updateBook($id, $this->userId, $title, $author, $position, $cover, $file, $colour, $pattern, $height);
+			$book = $this->bookMapper->updateBook($id, $this->userId, $title, $author, $position, $cover, $file, $colour, $pattern, $height, $width, $orientation);
 			return new DataResponse($book);
 		} catch (Throwable $e) {
 			return new DataResponse(['error' => $e->getMessage()], Http::STATUS_BAD_REQUEST);

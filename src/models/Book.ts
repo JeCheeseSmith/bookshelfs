@@ -8,11 +8,13 @@ export interface Book {
     title: string
     author: string
     position: number
-    cover: string | null // FIXME
-    file: number | null //FIXME
+    cover: number | null
+    file: number | null
     colour: string
     pattern: number
     height: number
+    width: number
+    orientation: number
 }
 
 export function constructBook(data: any): Book {
@@ -26,5 +28,7 @@ export function constructBook(data: any): Book {
         colour: data.colour,
         pattern: data.pattern,
         height: data.height,
+        width: data.width,
+        orientation: data.orientation,
     }
 }
