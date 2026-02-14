@@ -25,7 +25,7 @@
     "@nextcloud/l10n": "^3.4.1",
     "@nextcloud/router": "^3.0.1",
     "@nextcloud/vue": "^9.4.0",
-    "vue": "^3.5.27",
+    "vue": "^3.5.28",
     "vuedraggable": "^4.1.0"
   },
   "devDependencies": {
